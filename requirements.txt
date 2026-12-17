@@ -1,0 +1,5 @@
+# Tested dependency target for a reproducible TensorFlow 2.x environment
+tensorflow==2.15.1
+numpy==1.26.4
+matplotlib==3.8.4
+ipykernel==6.29.5

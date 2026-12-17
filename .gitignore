@@ -1,0 +1,12 @@
+.venv/
+data/
+outputs/
+*.zip
+*.keras
+*.pkl
+__pycache__/
+.ipynb_checkpoints/
+*.executed.ipynb
+.env
+.env.*
+!.env.example
