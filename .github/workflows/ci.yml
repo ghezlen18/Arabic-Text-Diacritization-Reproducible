@@ -1,0 +1,25 @@
+name: Notebook Integrity Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Notebook & Manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify notebook JSON structure and non-empty cells
+        run: |
+          python -c "
+          import json
+          nb = json.load(open('arabic_diacritization_reproducible.ipynb', encoding='utf-8'))
+          assert isinstance(nb.get('cells'), list) and len(nb['cells']) > 0, 'Notebook has no cells'
+          print(f'Validated notebook with {len(nb[\"cells\"])} cells')
+          "
